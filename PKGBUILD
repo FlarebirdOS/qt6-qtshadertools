@@ -1,6 +1,6 @@
 pkgname=qt6-qtshadertools
-pkgver=6.9.2
-pkgrel=1
+pkgver=6.10.0
+pkgrel=2
 pkgdesc="Provides functionality for the shader pipeline that allows Qt Quick to operate on Vulkan, Metal, and Direct3D, in addition to OpenGL"
 arch=('x86_64')
 url="https://www.qt.io"
@@ -17,13 +17,14 @@ depends=(
 )
 makedepends=(
     'cmake'
+    'git'
     'ninja'
 )
-source=(https://download.qt.io/archive/qt/${pkgver%.*}/${pkgver}/submodules/${pkgname#*-}-everywhere-src-${pkgver}.tar.xz)
-sha256sums=(17678af9d9543224bbb932bf18d4fc05e180b2b3a3216241e557631bd6bf1495)
+source=(git+https://code.qt.io/qt/${pkgname#*-}#tag=v${pkgver})
+sha256sums=(2044017b07fc165d8a978505d6a2e1a412da83eb389a50017ac1e56af3ecdefe)
 
 build() {
-    cd ${pkgname#*-}-everywhere-src-${pkgver}
+    cd ${pkgname#*-}
 
     local cmake_args=(
         -B flarebird-build
@@ -40,7 +41,7 @@ build() {
 }
 
 package() {
-    cd ${pkgname#*-}-everywhere-src-${pkgver}
+    cd ${pkgname#*-}
 
     DESTDIR=${pkgdir} cmake --install flarebird-build
 }
